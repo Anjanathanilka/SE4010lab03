@@ -1,0 +1,79 @@
+SE4010 Lab 03 - Product Microservice Submission
+===============================================
+
+Submission Information
+---------------------
+IT Number: IT22052056
+Project Name: Product Service Microservice
+GitHub Repository: https://github.com/Anjanathanilka/SE4010lab03.git
+
+Project Description
+-------------------
+This is a Spring Boot microservice for managing product data with the following features:
+
+1. REST API Implementation
+   - POST /api/products - Create a new product
+   - GET /api/products - Retrieve all products
+   - GET /api/products/{id} - Retrieve product by ID
+   - DELETE /api/products/{id} - Delete a product
+
+2. Database Configuration
+   - H2 In-Memory Database
+   - Automatic table creation via Hibernate DDL
+   - Database accessible at http://localhost:8080/h2-console
+
+3. API Documentation
+   - Swagger/OpenAPI integration
+   - OpenAPI specification available at http://localhost:8080/v3/api-docs
+   - Auto-generated API documentation
+
+4. Technology Stack
+   - Framework: Spring Boot 4.0.2
+   - Database: H2 2.4.240
+   - ORM: Hibernate 7.2.1.Final
+   - Server: Apache Tomcat 11.0.15
+   - Java Version: 21
+   - Build Tool: Maven
+
+Project Structure
+-----------------
+src/main/java/com/sliit/product_service/
+├── ProductServiceApplication.java (Main class)
+├── entity/
+│   └── Product.java (Entity with id, name, price fields)
+├── repository/
+│   └── ProductRepository.java (JPA Repository)
+└── controller/
+    └── ProductController.java (REST Controller with CRUD endpoints)
+
+src/main/resources/
+└── application.properties (H2 and Hibernate configuration)
+
+How to Run
+----------
+1. Navigate to project directory: cd c:\Users\horag\Downloads\product-service\product-service
+2. Build project: mvn clean build
+3. Run application: mvn spring-boot:run
+4. Application will start on http://localhost:8080
+
+Testing
+-------
+- Test APIs at http://localhost:8080/v3/api-docs (OpenAPI spec)
+- Access H2 Console at http://localhost:8080/h2-console
+- Use curl or Postman to test REST endpoints:
+  * POST: curl -X POST http://localhost:8080/api/products -H "Content-Type: application/json" -d '{"name":"Product Name","price":99.99}'
+  * GET: curl http://localhost:8080/api/products
+  * GET by ID: curl http://localhost:8080/api/products/1
+  * DELETE: curl -X DELETE http://localhost:8080/api/products/1
+
+Repository Contents
+-------------------
+The GitHub repository contains:
+✓ Complete source code
+✓ Maven configuration (pom.xml)
+✓ Application properties
+✓ H2 database configuration
+✓ Swagger/OpenAPI dependency
+✓ Project documentation
+
+Submission Date: February 14, 2026
